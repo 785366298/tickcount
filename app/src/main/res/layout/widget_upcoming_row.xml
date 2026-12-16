@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of the scrolling list widget: name, what to do, days left. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/upcoming_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/upcoming_title"
+        style="@style/WidgetTickCountRowTitle" />
+
+    <TextView
+        android:id="@+id/upcoming_action"
+        style="@style/WidgetTickCountRowActionInline" />
+
+    <TextView
+        android:id="@+id/upcoming_days"
+        style="@style/WidgetTickCountRowDays" />
+</LinearLayout>

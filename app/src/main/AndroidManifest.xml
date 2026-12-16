@@ -68,6 +68,12 @@
                 android:resource="@xml/countdown_auto_widget_info" />
         </receiver>
 
+        <!-- Feeds the list widget's scrolling rows. -->
+        <service
+            android:name=".ui.widget.UpcomingWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
         <!-- Nothing to configure: it shows whatever is coming next. -->
         <receiver
             android:name=".ui.widget.UpcomingWidgetProvider"

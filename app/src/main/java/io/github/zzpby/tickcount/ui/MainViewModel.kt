@@ -146,18 +146,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * appears in.
      */
     /**
-     * Marks the pre-expiry action as done: pushes the date forward by [days],
-     * repeating until the new date is after today, so an overdue item lands in
-     * the future rather than staying expired.
+     * Marks the pre-expiry action as done: the new date is [days] from today,
+     * whenever the old one was.
      */
     /** Extends and returns the new date, or null when nothing was extended. */
     fun extendEvent(id: String, days: Int, today: LocalDate): LocalDate? {
         val event = _events.value.firstOrNull { it.id == id } ?: return null
         if (days <= 0) return null
-        var next = event.date.plusDays(days.toLong())
-        while (!next.isAfter(today)) {
-            next = next.plusDays(days.toLong())
-        }
+        // Counted from today, not from the old date: doing the action early
+        // starts the new cycle now, it does not stack the days still left
+        // onto the cycle.
+        val next = today.plusDays(days.toLong())
         // A renewed item is a fresh cycle: clear yearly-repeat/lunar so the stored date is the real one.
         saveEvent(event.copy(date = next, repeatsYearly = false, lunarMonth = null, lunarDay = null, lunarLeap = false))
         return next
