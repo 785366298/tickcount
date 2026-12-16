@@ -12,7 +12,6 @@ import io.github.zzpby.tickcount.R
 import io.github.zzpby.tickcount.data.CountdownEvent
 import io.github.zzpby.tickcount.data.EventStore
 import io.github.zzpby.tickcount.data.SettingsStore
-import io.github.zzpby.tickcount.domain.UPCOMING_WIDGET_ROWS
 import io.github.zzpby.tickcount.domain.daysFromToday
 import io.github.zzpby.tickcount.domain.widgetListCountdowns
 import java.time.LocalDate
@@ -40,8 +39,10 @@ private class UpcomingRowFactory(
 
     override fun onDataSetChanged() {
         today = LocalDate.now()
+        // No cap: the list scrolls, and rows are built only as the launcher
+        // asks for them, so showing everything costs nothing at this scale.
         rows = widgetListCountdowns(
-            EventStore(context).load(), today, UPCOMING_WIDGET_ROWS,
+            EventStore(context).load(), today, Int.MAX_VALUE,
         )
     }
 

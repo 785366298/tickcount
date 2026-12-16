@@ -14,6 +14,7 @@ import io.github.zzpby.tickcount.MainActivity
 import io.github.zzpby.tickcount.R
 import io.github.zzpby.tickcount.data.CountdownEvent
 import io.github.zzpby.tickcount.data.SettingsStore
+import io.github.zzpby.tickcount.domain.daysFromToday
 import java.time.LocalDate
 
 private const val TAG = "TickCountWidget"
