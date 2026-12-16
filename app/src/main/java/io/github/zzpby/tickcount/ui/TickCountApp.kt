@@ -64,6 +64,9 @@ import java.time.LocalDate
 /** Sentinel for "no day chosen", which is not a valid epoch day. */
 private const val NO_DAY = Long.MIN_VALUE
 
+/** The quiet ceiling on how many countdowns there can be. */
+private const val MAX_EVENT_COUNT = 888
+
 /**
  * The whole app: one screen at a time, a drawer that slides in over them, and the
  * dialogs that belong to whichever screen raised them.
@@ -98,6 +101,7 @@ fun TickCountApp(
     // Not `rememberSaveable`: the list is what the question is about, and a process death
     // with the question on screen is a question worth asking again from the start.
     var pendingBatch by remember { mutableStateOf<List<CountdownEvent>?>(null) }
+    var limitPrompt by rememberSaveable { mutableStateOf(false) }
 
     // Held here rather than in the screens so that opening a countdown and coming
     // back leaves the search as it was. The calendar keeps its own, because it is
@@ -141,6 +145,10 @@ fun TickCountApp(
     }
 
     fun startNewEvent(date: LocalDate) {
+        if (events.size >= MAX_EVENT_COUNT) {
+            limitPrompt = true
+            return
+        }
         editorIsNew = true
         editorNewOn = date.toEpochDay()
         editorId = ""
@@ -293,8 +301,13 @@ fun TickCountApp(
                     isNew = editorIsNew,
                     existingTags = events.flatMap { it.tags }.distinct(),
                     onSave = { edited ->
-                        viewModel.saveEvent(edited)
-                        editorOpen = false
+                        if (editorIsNew && events.size >= MAX_EVENT_COUNT) {
+                            editorOpen = false
+                            limitPrompt = true
+                        } else {
+                            viewModel.saveEvent(edited)
+                            editorOpen = false
+                        }
                     },
                     onSaveMany = { batch ->
                         editorOpen = false
@@ -460,12 +473,29 @@ fun TickCountApp(
                 count = batch.size,
                 lastDate = lastDate,
                 onConfirm = {
-                    viewModel.saveEvents(batch)
-                    pendingBatch = null
+                    if (events.size + batch.size > MAX_EVENT_COUNT) {
+                        pendingBatch = null
+                        limitPrompt = true
+                    } else {
+                        viewModel.saveEvents(batch)
+                        pendingBatch = null
+                    }
                 },
                 onDismiss = { pendingBatch = null },
             )
         }
+    }
+
+    if (limitPrompt) {
+        AlertDialog(
+            onDismissRequest = { limitPrompt = false },
+            text = { Text(stringResource(R.string.event_limit_reached)) },
+            confirmButton = {
+                TextButton(onClick = { limitPrompt = false }) {
+                    Text(stringResource(R.string.action_ok))
+                }
+            },
+        )
     }
 
     // Only rendered while the countdown still exists, so one that has already gone

@@ -18,6 +18,7 @@
     <string name="field_cycle_custom">自定义周期（天）</string>
     <string name="cycle_required_hint">必选：新建事项必须选择顺延周期</string>
     <string name="cycle_required">还没有选择顺延周期，选好后才能保存。</string>
+    <string name="event_limit_reached">事项已达上限 888 条，无法创建，请先清理一些再添加。</string>
     <string name="cycle_custom_required">自定义周期还没填，请输入 1–3650 之间的天数。</string>
     <string name="detail_done_extend">已完成，顺延一期</string>
     <string name="detail_extended_to">已顺延到 %1$s</string>

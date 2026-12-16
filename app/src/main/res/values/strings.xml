@@ -17,6 +17,7 @@
     <string name="field_cycle_custom">Custom cycle (days)</string>
     <string name="cycle_required_hint">Required: pick a renewal cycle for a new item</string>
     <string name="cycle_required">No renewal cycle chosen yet — pick one before saving.</string>
+    <string name="event_limit_reached">You already have 888 items, the limit — delete some before adding more.</string>
     <string name="cycle_custom_required">Custom cycle is empty — enter a number of days between 1 and 3650.</string>
     <string name="detail_done_extend">Done, extend one cycle</string>
     <string name="detail_extended_to">Extended to %1$s</string>
