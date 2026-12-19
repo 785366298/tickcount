@@ -36,6 +36,7 @@ object EventCodec {
     private const val KEY_REPEATS = "y"
     private const val KEY_ACTION = "op"
     private const val KEY_CYCLE = "cy"
+    private const val KEY_CYCLE_MONTHLY = "cm"
 
     /** Sentinel for "no time of day", which is not a valid minute. */
     private const val NO_TIME = -1
@@ -70,7 +71,7 @@ object EventCodec {
                     // writes no key at all rather than an empty string on every record.
                     .apply { if (event.note.isNotBlank()) put(KEY_NOTE, event.note) }
                     .apply { if (event.action.isNotBlank()) put(KEY_ACTION, event.action) }
-                    .apply { event.cycleDays?.let { put(KEY_CYCLE, it) } }
+                    .apply { event.cycleDays?.let { put(KEY_CYCLE, it) }; event.cycleMonthlyDay?.let { put(KEY_CYCLE_MONTHLY, it) } }
                     .put(KEY_MINUTE, event.time?.let { it.hour * 60 + it.minute } ?: NO_TIME)
                     .put(KEY_TAGS, JSONArray(event.tags))
                     .put(KEY_CREATED, event.createdAt)
@@ -115,6 +116,7 @@ object EventCodec {
                         .trim()
                         .take(CountdownEvent.MAX_ACTION_LENGTH),
                     cycleDays = obj.optInt(KEY_CYCLE, 0).takeIf { it in 1..3650 },
+            cycleMonthlyDay = obj.optInt(KEY_CYCLE_MONTHLY, 0).takeIf { it in 1..31 },
                     time = readTime(obj.optInt(KEY_MINUTE, NO_TIME)),
                     tags = readTags(obj.optJSONArray(KEY_TAGS)),
                     colorHue = readHue(obj),
