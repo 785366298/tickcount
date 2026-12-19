@@ -352,8 +352,26 @@ fun TickCountApp(
                             }
                         }
                     },
-                )
-
+                        onExtendMonthly = {
+                            val previous = viewModel.event(detailEvent.id)
+                            val newDate = viewModel.extendEventMonthly(detailEvent.id)
+                            detailId = null
+                            if (previous != null && newDate != null) {
+                                scope.launch {
+                                    val result = snackbarHostState.showSnackbar(
+                                        message = extendedFormat.format(
+                                            newDate.format(extendDateFormatter)
+                                        ),
+                                        actionLabel = undoLabel,
+                                        duration = SnackbarDuration.Long,
+                                    )
+                                    if (result == SnackbarResult.ActionPerformed) {
+                                        viewModel.saveEvent(previous)
+                                    }
+                                }
+                            }
+                        },
+                    )
                 screen == AppScreen.HOME -> HomeScreen(
                     entries = countdownList(events, today, settings.sortOrder),
                     today = today,
