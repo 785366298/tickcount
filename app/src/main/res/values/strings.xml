@@ -14,6 +14,7 @@
     <string name="cycle_days">%1$d days</string>
     <string name="cycle_year">1 year</string>
     <string name="cycle_custom">Custom</string>
+  <string name="cycle_monthly_day">Monthly on day %1$d</string>
     <string name="field_cycle_custom">Custom cycle (days)</string>
     <string name="cycle_required_hint">Required: pick a renewal cycle for a new item</string>
     <string name="cycle_required">No renewal cycle chosen yet — pick one before saving.</string>
