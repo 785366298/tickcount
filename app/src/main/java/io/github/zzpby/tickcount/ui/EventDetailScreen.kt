@@ -62,6 +62,7 @@ fun EventDetailScreen(
     now: ZonedDateTime,
     onTogglePin: () -> Unit,
     onExtend: ((Int) -> Unit)? = null,
+    onExtendMonthly: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val countdown = remember(now, event) { countdownTo(event.target(now.zone), now) }
@@ -200,12 +201,14 @@ fun EventDetailScreen(
             }
         }
 
-        if (event.cycleDays != null) {
+        if (event.cycleDays != null || event.cycleMonthlyDay != null) {
             Spacer(Modifier.height(10.dp))
             DetailCard(
                 label = stringResource(R.string.field_cycle),
-                value = if (event.cycleDays == 365) stringResource(R.string.cycle_year)
-                        else stringResource(R.string.cycle_days, event.cycleDays),
+                value = if (event.cycleMonthlyDay != null)
+                        stringResource(R.string.cycle_monthly_day, event.cycleMonthlyDay)
+                        else if (event.cycleDays == 365) stringResource(R.string.cycle_year)
+                        else stringResource(R.string.cycle_days, event.cycleDays ?: 0),
             )
         }
 
@@ -219,9 +222,13 @@ fun EventDetailScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 val cycle = event.cycleDays
-                if (cycle != null) {
+                        val monthly = event.cycleMonthlyDay
+                if (cycle != null || monthly != null) {
                     Button(
-                        onClick = { onExtend(cycle) },
+                        onClick = {
+                                if (monthly != null) onExtendMonthly?. invoke()
+else if (cycle != null) onExtend(cycle)
+                            },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(stringResource(R.string.detail_done_extend))
