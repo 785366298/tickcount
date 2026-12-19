@@ -120,6 +120,9 @@ fun EventEditorScreen(
     var note by rememberSaveable(initial.id) { mutableStateOf(initial.note) }
     var action by rememberSaveable(initial.id) { mutableStateOf(initial.action) }
     var cycleDays by rememberSaveable(initial.id) { mutableStateOf(initial.cycleDays) }
+    var cycleMonthly by rememberSaveable(initial.id) {
+        mutableStateOf(initial.cycleMonthlyDay != null)
+    }
     // Custom cycle: on when the stored value is not one of the preset chips. The days
     // are kept as typed text, like the batch numbers, so clearing the field to retype
     // is not read as "no cycle" until the value is really unusable at save time.
@@ -185,7 +188,10 @@ fun EventEditorScreen(
         title = title.trim(),
         note = note.trim(),
         action = action.trim(),
-        cycleDays = effectiveCycle(),
+        cycleDays = if (cycleMonthly) null else effectiveCycle(),
+                cycleMonthlyDay = if (!cycleMonthly) null else
+                    initial.takeIf { it.cycleMonthlyDay != null && date == it.date }
+                        ?.cycleMonthlyDay ?: date.dayOfMonth,
         tags = tags.toList(),
         date = date,
         time = if (timed) LocalTime.of(minuteOfDay / 60, minuteOfDay % 60) else null,
@@ -416,12 +422,12 @@ fun EventEditorScreen(
                 Spacer(Modifier.height(6.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     AssistChip(
-                        onClick = { cycleChosen = true; cycleCustom = false; cycleDays = null },
-                        label = { Text((if (cycleChosen && !cycleCustom && cycleDays == null) "✓ " else "") + stringResource(R.string.cycle_none)) },
+                        onClick = { cycleMonthly = false; cycleChosen = true; cycleCustom = false; cycleDays = null },
+                        label = { Text((if (cycleChosen && !cycleCustom && !cycleMonthly && cycleDays == null) "✓ " else "") + stringResource(R.string.cycle_none)) },
                     )
                     CountdownEvent.CYCLE_OPTIONS.forEach { days ->
                         AssistChip(
-                            onClick = { cycleChosen = true; cycleCustom = false; cycleDays = days },
+                            onClick = { cycleMonthly = false; cycleChosen = true; cycleCustom = false; cycleDays = days },
                             label = {
                                 Text(
                                     (if (cycleChosen && !cycleCustom && cycleDays == days) "✓ " else "") +
@@ -432,7 +438,21 @@ fun EventEditorScreen(
                         )
                     }
                     AssistChip(
-                        onClick = { cycleChosen = true; cycleCustom = true },
+                            onClick = { cycleChosen = true; cycleMonthly = true;
+                                cycleCustom = false; cycleDays = null },
+                            label = {
+                                Text(
+                                    (if (cycleChosen && cycleMonthly) "✓ " else "") +
+                                        stringResource(
+                                            R.string.cycle_monthly_day,
+                                            initial.takeIf { it.cycleMonthlyDay != null && date == it.date }
+                                                ?.cycleMonthlyDay ?: date.dayOfMonth,
+                                        ),
+                                )
+                            },
+                        )
+                        AssistChip(
+                            onClick = { cycleMonthly = false; cycleChosen = true; cycleCustom = true },
                         label = { Text((if (cycleChosen && cycleCustom) "✓ " else "") + stringResource(R.string.cycle_custom)) },
                     )
                 }
