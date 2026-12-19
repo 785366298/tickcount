@@ -51,8 +51,8 @@ fun batchOf(
             date = template.date.plusDays(index.toLong() * stepDays),
                 cycleMonthlyDay = template.cycleMonthlyDay?.let {
                     template.date.plusDays(index.toLong() * stepDays).dayOfMonth
-   
-            createdAt = createdAt,
+                },
+                createdAt = createdAt,
         )
     }
 }
