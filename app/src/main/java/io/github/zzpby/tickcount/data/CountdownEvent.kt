@@ -1,6 +1,7 @@
 package io.github.zzpby.tickcount.data
 
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -76,6 +77,8 @@ data class CountdownEvent(
     val lunarMonth: Int? = null,
     val lunarDay: Int? = null,
     val lunarLeap: Boolean = false,
+    /** Monthly fixed-day anchor (1..31); when set, extension uses this instead of cycleDays. */
+    val cycleMonthlyDay: Int? = null,
 ) {
     val epochDay: Long get() = date.toEpochDay()
 
@@ -86,7 +89,27 @@ data class CountdownEvent(
     fun target(zone: ZoneId): ZonedDateTime =
         date.atTime(time ?: LocalTime.MIDNIGHT).atZone(zone)
 
+    /** Extend once to the fixed day next month; time and anchor stay unchanged. */
+    fun extendMonthlyFixed(): CountdownEvent {
+        val anchor = cycleMonthlyDay ?: return this
+        return copy(
+            date = nextMonthlyFixedDate(date, anchor),
+            cycleDays = null,
+            repeatsYearly = false,
+            lunarMonth = null,
+            lunarDay = null,
+            lunarLeap = false,
+        )
+    }
+
     companion object {
+        /** Same day next month; clamp to month end without changing the anchor. */
+        fun nextMonthlyFixedDate(current: LocalDate, anchorDay: Int): LocalDate {
+            val nextMonth = YearMonth.from(current).plusMonths(1)
+            val day = anchorDay.coerceIn(1, 31).coerceAtMost(nextMonth.lengthOfMonth())
+            return nextMonth.atDay(day)
+        }
+
         const val MAX_TITLE_LENGTH = 60
         const val MAX_TAG_LENGTH = 24
         const val MAX_TAG_COUNT = 8
