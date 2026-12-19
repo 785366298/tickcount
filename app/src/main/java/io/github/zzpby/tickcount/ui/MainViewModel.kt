@@ -162,6 +162,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return next
     }
 
+    fun extendEventMonthly(id: String): LocalDate? {
+        val event = _events.value.firstOrNull { it.id == id } ?: return null
+        if (event.cycleMonthlyDay == null) return null
+        val next = event.extendMonthlyFixed()
+        saveEvent(next)
+        return next.date
+    }
+
     fun togglePin(id: String) {
         val event = _events.value.firstOrNull { it.id == id } ?: return
         saveEvent(event.copy(pinned = !event.pinned))
