@@ -49,6 +49,9 @@ fun batchOf(
         template.copy(
             id = CountdownEvent.newId(),
             date = template.date.plusDays(index.toLong() * stepDays),
+                cycleMonthlyDay = template.cycleMonthlyDay?.let {
+                    template.date.plusDays(index.toLong() * stepDays).dayOfMonth
+   
             createdAt = createdAt,
         )
     }
