@@ -15,6 +15,7 @@
     <string name="cycle_days">%1$d天</string>
     <string name="cycle_year">1年</string>
     <string name="cycle_custom">自定义</string>
+    <string name="cycle_monthly_day">每月%1$d日</string>
     <string name="field_cycle_custom">自定义周期（天）</string>
     <string name="cycle_required_hint">必选：新建事项必须选择顺延周期</string>
     <string name="cycle_required">还没有选择顺延周期，选好后才能保存。</string>
