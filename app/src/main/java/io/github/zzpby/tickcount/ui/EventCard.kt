@@ -66,6 +66,13 @@ fun EventCard(
     // accent — which is what keeps the default card looking deliberate rather than like a
     // swatch that failed to load.
     val accent = eventAccent(event.colorHue)
+    val days = daysFromToday(event.date, today)
+    val urgency = when {
+        days <= 0 -> Color(0xFFE53935)
+        days <= 3 -> Color(0xFFB8860B)
+        days <= 7 -> Color(0xFFFB8C00)
+        else -> null
+    }
 
     Row(
         modifier = modifier
@@ -93,7 +100,7 @@ fun EventCard(
         DayCount(
             days = daysFromToday(event.date, today),
             isPast = entry.isPast,
-            accent = accent,
+            accent = urgency ?: accent,
         )
 
         Spacer(Modifier.width(10.dp))
@@ -111,7 +118,7 @@ fun EventCard(
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = if (entry.isPast) scheme.onSurfaceVariant else scheme.onSurface,
+                    color = urgency ?: scheme.onSurface,
                 )
             }
 
@@ -163,7 +170,7 @@ private fun DayCount(days: Long, isPast: Boolean, accent: Color) {
     when (days) {
         0L -> CountWord(stringResource(R.string.widget_today), accent)
         1L -> CountWord(stringResource(R.string.widget_tomorrow), accent)
-        -1L -> CountWord(stringResource(R.string.list_yesterday), scheme.onSurfaceVariant)
+        -1L -> CountWord(stringResource(R.string.list_yesterday), scheme.error)
         else -> {
             // One horizontal line — caption, number, unit — instead of the old
             // three-line stack, so a card is only as tall as its text column.
@@ -183,7 +190,7 @@ private fun DayCount(days: Long, isPast: Boolean, accent: Color) {
                     text = abs(days).toString(),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (isPast) scheme.onSurfaceVariant else accent,
+                    color = if (isPast) scheme.error else accent,
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(

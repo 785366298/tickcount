@@ -64,14 +64,15 @@ fun countdownList(
     // Yearly countdowns are read as their next occurrence here rather than anywhere the
     // list is drawn, so every row, sort and heading is looking at the same dates.
     val shown = events.resolvedOn(today)
-    val pinned = shown.filter { it.pinned }
-    val (past, ahead) = shown.filterNot { it.pinned }.partition { it.date.isBefore(today) }
+    val pinned = shown.filter { it.pinned && !it.date.isBefore(today) }
+    val past = shown.filter { it.date.isBefore(today) }
+    val ahead = shown.filter { !it.pinned && !it.date.isBefore(today) }
 
-    val ordered = pinned.sortedWith(byOrder(order)) +
-        ahead.sortedWith(byOrder(order)) +
-        past.sortedWith(PAST_ORDER)
+    val ordered = past.sortedWith(PAST_ORDER) +
+        pinned.sortedWith(byOrder(order)) +
+        ahead.sortedWith(byOrder(order))
 
-    val pastStart = pinned.size + ahead.size
+    val pastStart = 0
     return ordered.mapIndexed { index, event ->
         CountdownListEntry(
             event = event,

@@ -34,4 +34,5 @@
          both the light and the dark panel. -->
     <color name="widget_urgent">#E53935</color>
     <color name="widget_warning">#FB8C00</color>
+    <color name="widget_soon">#B8860B</color>
 </resources>

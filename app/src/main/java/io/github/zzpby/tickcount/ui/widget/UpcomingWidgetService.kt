@@ -55,6 +55,13 @@ private class UpcomingRowFactory(
     override fun getViewAt(position: Int): RemoteViews {
         val event = rows[position]
         val settings = SettingsStore(context).load()
+        val days = daysFromToday(event.date, today)
+        val tierColor = when {
+            days <= 0 -> context.getColor(R.color.widget_urgent)
+            days <= 3 -> context.getColor(R.color.widget_soon)
+            days <= 7 -> context.getColor(R.color.widget_warning)
+            else -> null
+        }
         val palette = widgetPalette(context, settings.widgetPanel)
         val scale = settings.widgetTextSize.scale
 
@@ -82,7 +89,7 @@ private class UpcomingRowFactory(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             views.setColorInt(
                 R.id.upcoming_title, "setTextColor",
-                palette.lightTextPrimary, palette.darkTextPrimary,
+                tierColor ?: palette.lightTextPrimary, tierColor ?: palette.darkTextPrimary,
             )
             views.setColorInt(
                 R.id.upcoming_action, "setTextColor",
@@ -93,16 +100,18 @@ private class UpcomingRowFactory(
                 palette.lightTextSecondary, palette.darkTextSecondary,
             )
         } else {
-            views.setTextColor(R.id.upcoming_title, palette.textPrimary)
+            views.setTextColor(R.id.upcoming_title, tierColor ?: palette.textPrimary)
             views.setTextColor(R.id.upcoming_action, palette.textSecondary)
             views.setTextColor(R.id.upcoming_days, palette.textSecondary)
         }
         // Urgency ink, as the fixed rows had it: overdue and due-today in red,
         // a week or less in orange.
-        val days = daysFromToday(event.date, today)
         when {
             days <= 0L -> views.setTextColor(
                 R.id.upcoming_days, context.getColor(R.color.widget_urgent),
+            )
+            days <= 3L -> views.setTextColor(
+                R.id.upcoming_days, context.getColor(R.color.widget_soon),
             )
             days <= 7L -> views.setTextColor(
                 R.id.upcoming_days, context.getColor(R.color.widget_warning),

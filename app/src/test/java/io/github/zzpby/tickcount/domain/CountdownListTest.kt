@@ -51,7 +51,7 @@ class CountdownListTest {
 
         // The meeting is ten days behind the fixture's today, so it sorts below the
         // two still ahead of it rather than leading the list as it used to.
-        assertEquals(listOf("birthday", "new year", "meeting"), titles)
+        assertEquals(listOf("meeting", "birthday", "new year"), titles)
     }
 
     @Test
@@ -135,9 +135,9 @@ class CountdownListTest {
         val entries = countdownList(events, today)
 
         assertEquals(2, entries.size)
-        assertEquals(listOf("upcoming", "long gone"), entries.map { it.event.title })
-        assertFalse(entries.first().isPast)
-        assertTrue(entries.last().isPast)
+        assertEquals(listOf("long gone", "upcoming"), entries.map { it.event.title })
+        assertTrue(entries.first().isPast)
+        assertFalse(entries.last().isPast)
     }
 
     @Test
@@ -176,8 +176,8 @@ class CountdownListTest {
 
         val entries = countdownList(events, today)
 
-        assertEquals(listOf("ahead", "newer", "older"), entries.map { it.event.title })
-        assertEquals(listOf(false, true, false), entries.map { it.opensPastSection })
+        assertEquals(listOf("newer", "older", "ahead"), entries.map { it.event.title })
+        assertEquals(listOf(true, false, false), entries.map { it.opensPastSection })
     }
 
     @Test
@@ -200,9 +200,9 @@ class CountdownListTest {
 
         val entries = countdownList(events, today)
 
-        assertEquals(listOf("memorial", "ahead", "gone"), entries.map { it.event.title })
+        assertEquals(listOf("gone", "memorial", "ahead"), entries.map { it.event.title })
         // The heading belongs to the section, not to the pinned row sitting above it.
-        assertEquals(listOf(false, false, true), entries.map { it.opensPastSection })
+        assertEquals(listOf(true, false, false), entries.map { it.opensPastSection })
     }
 
     @Test
@@ -218,8 +218,8 @@ class CountdownListTest {
         val descending = countdownList(events, today, SortOrder.DATE_DESC).map { it.event.title }
 
         // The order governs the part still ahead; the past part is a record either way.
-        assertEquals(listOf("ahead", "further ahead", "newest", "oldest"), ascending)
-        assertEquals(listOf("further ahead", "ahead", "newest", "oldest"), descending)
+        assertEquals(listOf("newest", "oldest", "ahead", "further ahead"), ascending)
+        assertEquals(listOf("newest", "oldest", "further ahead", "ahead"), descending)
     }
 
     // ------------------------------------------------------------- sort orders
@@ -271,7 +271,7 @@ class CountdownListTest {
 
         // "Added last" is the newest addition and would lead on that count alone, but its
         // day is behind us, so it sits under the heading with the rest of the past.
-        assertEquals(listOf("added second", "added first", "added last"), titles)
+        assertEquals(listOf("added last", "added second", "added first"), titles)
     }
 
     @Test
