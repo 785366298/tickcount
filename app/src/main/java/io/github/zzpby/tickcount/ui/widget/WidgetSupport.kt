@@ -201,6 +201,6 @@ internal fun openApp(context: Context, requestCode: Int, eventId: String?): Pend
     PendingIntent.getActivity(
         context,
         requestCode,
-        Intent(context, MainActivity::class.java).putExtra(EXTRA_OPEN_EVENT, eventId),
+        Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(EXTRA_OPEN_EVENT, eventId),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

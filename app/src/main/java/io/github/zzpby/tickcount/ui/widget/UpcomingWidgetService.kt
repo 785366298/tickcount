@@ -59,7 +59,7 @@ private class UpcomingRowFactory(
         val scale = settings.widgetTextSize.scale
 
         val views = RemoteViews(context.packageName, R.layout.widget_upcoming_row)
-        views.setTextViewText(R.id.upcoming_title, event.title)
+        views.setTextViewText(R.id.upcoming_row, event.title)
         views.setTextViewText(
             R.id.upcoming_days, UpcomingWidgets.daysLabel(context, event, today),
         )
@@ -70,7 +70,7 @@ private class UpcomingRowFactory(
         )
 
         views.setTextViewTextSize(
-            R.id.upcoming_title, TypedValue.COMPLEX_UNIT_SP, 12f * scale,
+            R.id.upcoming_row, TypedValue.COMPLEX_UNIT_SP, 12f * scale,
         )
         views.setTextViewTextSize(
             R.id.upcoming_action, TypedValue.COMPLEX_UNIT_SP, 12f * scale,
@@ -81,7 +81,7 @@ private class UpcomingRowFactory(
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             views.setColorInt(
-                R.id.upcoming_title, "setTextColor",
+                R.id.upcoming_row, "setTextColor",
                 palette.lightTextPrimary, palette.darkTextPrimary,
             )
             views.setColorInt(
@@ -93,7 +93,7 @@ private class UpcomingRowFactory(
                 palette.lightTextSecondary, palette.darkTextSecondary,
             )
         } else {
-            views.setTextColor(R.id.upcoming_title, palette.textPrimary)
+            views.setTextColor(R.id.upcoming_row, palette.textPrimary)
             views.setTextColor(R.id.upcoming_action, palette.textSecondary)
             views.setTextColor(R.id.upcoming_days, palette.textSecondary)
         }
@@ -109,10 +109,10 @@ private class UpcomingRowFactory(
             )
         }
 
-        // Only the project name opens the detail; the action and days
-        // columns are display-only and react to nothing.
+        // Tapping the whole row opens the detail; the header project
+        // label opens the home screen instead.
         views.setOnClickFillInIntent(
-            R.id.upcoming_title,
+            R.id.upcoming_row,
             Intent().putExtra(EXTRA_OPEN_EVENT, event.id),
         )
         return views

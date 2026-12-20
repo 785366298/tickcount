@@ -101,6 +101,7 @@ object UpcomingWidgets {
             ),
         )
 
+        views.setOnClickPendingIntent(R.id.upcoming_header_project, openApp(context, 900000 + appWidgetId, null))
         manager.updateAppWidget(appWidgetId, views)
         manager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.upcoming_list)
     }
