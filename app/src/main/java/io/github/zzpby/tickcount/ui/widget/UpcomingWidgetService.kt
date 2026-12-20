@@ -109,8 +109,10 @@ private class UpcomingRowFactory(
             )
         }
 
+        // Only the project name opens the detail; the action and days
+        // columns are display-only and react to nothing.
         views.setOnClickFillInIntent(
-            R.id.upcoming_row,
+            R.id.upcoming_title,
             Intent().putExtra(EXTRA_OPEN_EVENT, event.id),
         )
         return views

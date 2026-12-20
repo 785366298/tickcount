@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestOpen(intent: Intent?) {
-        val id = intent?.getStringExtra(EXTRA_OPEN_EVENT) ?: return
+        val id = intent?.getStringExtra(EXTRA_OPEN_EVENT) ?: intent?.data?.takeIf { it.host == "event" }?.lastPathSegment ?: return
         openRequests.tryEmit(id)
     }
 }
