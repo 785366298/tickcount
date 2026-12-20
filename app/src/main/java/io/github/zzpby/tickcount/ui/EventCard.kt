@@ -140,7 +140,7 @@ fun EventCard(
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = accent,
+                        color = urgency ?: accent,
                     )
                 }
             }

@@ -93,15 +93,15 @@ private class UpcomingRowFactory(
             )
             views.setColorInt(
                 R.id.upcoming_action, "setTextColor",
-                palette.lightTextSecondary, palette.darkTextSecondary,
+                tierColor ?: palette.lightTextSecondary, tierColor ?: palette.darkTextSecondary,
             )
             views.setColorInt(
                 R.id.upcoming_days, "setTextColor",
-                palette.lightTextSecondary, palette.darkTextSecondary,
+                tierColor ?: palette.lightTextSecondary, tierColor ?: palette.darkTextSecondary,
             )
         } else {
             views.setTextColor(R.id.upcoming_title, tierColor ?: palette.textPrimary)
-            views.setTextColor(R.id.upcoming_action, palette.textSecondary)
+            views.setTextColor(R.id.upcoming_action, tierColor ?: palette.textSecondary)
             views.setTextColor(R.id.upcoming_days, palette.textSecondary)
         }
         // Urgency ink, as the fixed rows had it: overdue and due-today in red,
